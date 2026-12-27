@@ -375,7 +375,7 @@ def readings(raw: str) -> set[str]:
     if low.endswith("%") and _number(low[:-1]) is not None:
         value = _number(low[:-1]) or 0.0
         return out | {_fmt(value), _fmt(value / 100)}
-    compact = re.sub(r"(?<=\d),(?=\d{3}\b)", "", low)
+    compact = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", low)
     parts = re.findall(r"(\d+(?:\.\d+)?)\s*([a-zµ]+)", compact)
     if parts and "".join(f"{n}{u}" for n, u in parts) == compact.replace(" ", ""):
         if all(u in _SECONDS for _, u in parts):
@@ -392,7 +392,7 @@ def _unit_readings(raw: str) -> set[str] | None:
     """Return canonical unit-converted readings if ``raw`` carries known units, else ``None``."""
     text = _unquote(raw).strip()
     low = text.lower().rstrip("/") if len(text) > 1 else text.lower()
-    compact = re.sub(r"(?<=\d),(?=\d{3}\b)", "", low)
+    compact = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", low)
     parts = re.findall(r"(\d+(?:\.\d+)?)\s*([a-zµ]+)", compact)
     if not parts or "".join(f"{n}{u}" for n, u in parts) != compact.replace(" ", ""):
         return None

@@ -118,6 +118,7 @@ def _verdicts(root: Path, doc: str, doc_file: str = "docs/config.md") -> list[tu
         ("30s", "30000ms", True),
         ("1024KB", "1MiB", True),
         ("10,000 ms", "10s", True),
+        ("10,000ms", "10s", True),
         ("10 megabytes", "10MB", True),
         ("2 TB", "2048GB", True),
         ("1 TiB", "1024GiB", True),
